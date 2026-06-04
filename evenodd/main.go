@@ -2,6 +2,19 @@ package main
 
 import "fmt"
 
+func findEvenOdd(n int) (string, error) {
+
+	if n == 0 {
+		return "", fmt.Errorf("zero is neither odd nor even")
+	}
+
+	if n%2 == 0 {
+		return "Even", nil
+	}
+
+	return "Odd", nil
+}
+
 func main() {
 
 	var n int
@@ -9,14 +22,13 @@ func main() {
 	fmt.Print("Enter number: ")
 	fmt.Scanln(&n)
 
-	if n == 0 {
-		fmt.Println("Zero is neither odd nor even")
+	result, err := findEvenOdd(n)
+
+	if err != nil {
+		fmt.Println(err)
+
 		return
 	}
 
-	if n%2 == 0 {
-		fmt.Println("Even")
-	} else {
-		fmt.Println("Odd")
-	}
+	fmt.Println(result)
 }
